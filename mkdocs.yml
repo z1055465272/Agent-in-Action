@@ -1,0 +1,175 @@
+site_name: Agent In Action
+site_description: AI Agent 企业级落地实践指南 —— 从原理到代码，从概念到生产
+site_url: https://yourname.github.io/agent-in-action
+repo_url: https://github.com/yourname/agent-in-action
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: zh
+  icon:
+    logo: material/robot
+  favicon: assets/favicon.ico
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - search.highlight
+    - search.suggest
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换暗色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换亮色模式
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+  - glightbox
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+      title: 目录
+
+nav:
+  - 🏠 首页: index.md
+  - 📖 序章:
+    - 什么是 Agent: 00-preface/index.md
+  - 🧠 核心概念:
+    - 概述: 01-core-concepts/index.md
+    - 上下文管理:
+      - 概述: 01-core-concepts/02-context-management/index.md
+      - "问题: LLM 的上下文限制": 01-core-concepts/02-context-management/01-the-problem.md
+      - "方案一: 简单拼接": 01-core-concepts/02-context-management/02-basic-concat.md
+      - "方案二: 滑动窗口": 01-core-concepts/02-context-management/03-sliding-window.md
+      - "方案三: 摘要压缩": 01-core-concepts/02-context-management/04-summary-compression.md
+      - "方案四: Token 预算分配": 01-core-concepts/02-context-management/05-token-budget.md
+      - "方案五: 混合策略（企业级）": 01-core-concepts/02-context-management/06-hybrid-strategy.md
+      - 总结与对比: 01-core-concepts/02-context-management/07-summary.md
+    - 工具调用:
+      - 概述: 01-core-concepts/03-tool-calling/index.md
+      - "问题: 为什么需要工具": 01-core-concepts/03-tool-calling/01-the-problem.md
+      - "方案一: 工具定义与基本调用": 01-core-concepts/03-tool-calling/02-basic-definition.md
+      - "方案二: 工具注册中心": 01-core-concepts/03-tool-calling/03-tool-registry.md
+      - "方案三: 多工具编排": 01-core-concepts/03-tool-calling/04-multi-tool.md
+      - "方案四: 错误处理": 01-core-concepts/03-tool-calling/05-error-handling.md
+      - "方案五: 安全与权限": 01-core-concepts/03-tool-calling/06-security.md
+      - "方案六: 动态工具选择": 01-core-concepts/03-tool-calling/07-dynamic-selection.md
+      - 总结与对比: 01-core-concepts/03-tool-calling/08-summary.md
+    - 记忆管理:
+      - 概述: 01-core-concepts/04-memory-management/index.md
+      - "问题: Agent 为什么需要记忆": 01-core-concepts/04-memory-management/01-the-problem.md
+      - "方案一: 感官记忆（对话缓存）": 01-core-concepts/04-memory-management/02-sensory-memory.md
+      - "方案二: 工作记忆（结构化上下文）": 01-core-concepts/04-memory-management/03-working-memory.md
+      - "方案三: 长期记忆（向量数据库）": 01-core-concepts/04-memory-management/04-long-term-memory.md
+      - "方案四: 情节记忆（经验学习）": 01-core-concepts/04-memory-management/05-episodic-memory.md
+      - "方案五: 记忆整合（企业级方案）": 01-core-concepts/04-memory-management/06-memory-consolidation.md
+      - 总结与对比: 01-core-concepts/04-memory-management/07-summary.md
+    - 任务拆分:
+      - 概述: 01-core-concepts/05-task-decomposition/index.md
+      - "问题: 为什么需要任务拆分": 01-core-concepts/05-task-decomposition/01-the-problem.md
+      - "方案一: 线性分解（顺序步骤）": 01-core-concepts/05-task-decomposition/02-linear-decomp.md
+      - "方案二: 树状分解（分层拆分）": 01-core-concepts/05-task-decomposition/03-tree-decomp.md
+      - "方案三: DAG 分解（有向无环图）": 01-core-concepts/05-task-decomposition/04-dag-decomp.md
+      - "方案四: 动态分解（LLM 驱动）": 01-core-concepts/05-task-decomposition/05-dynamic-decomp.md
+      - "方案五: 企业级任务编排": 01-core-concepts/05-task-decomposition/06-enterprise-decomp.md
+      - 总结与对比: 01-core-concepts/05-task-decomposition/07-summary.md
+    - Prompt 工程:
+      - 概述: 01-core-concepts/06-prompt-engineering/index.md
+      - "问题: 为什么需要 Prompt 工程": 01-core-concepts/06-prompt-engineering/01-the-problem.md
+      - "方案一: 基础提示词结构": 01-core-concepts/06-prompt-engineering/02-basic-prompt.md
+      - "方案二: Few-Shot 与思维链": 01-core-concepts/06-prompt-engineering/03-fewshot.md
+      - "方案三: 结构化输出控制": 01-core-concepts/06-prompt-engineering/04-structured-output.md
+      - "方案四: Agent 系统提示词设计": 01-core-concepts/06-prompt-engineering/05-agent-prompt.md
+      - "方案五: 企业级提示词管理": 01-core-concepts/06-prompt-engineering/06-prompt-management.md
+      - 总结与对比: 01-core-concepts/06-prompt-engineering/07-summary.md
+  - 🤖 Agent 模式:
+    - 概述: 02-agent-patterns/index.md
+    - 单 Agent 工作流: 02-agent-patterns/01-single-agent.md
+    - 多 Agent 协作: 02-agent-patterns/02-multi-agent.md
+    - Agent 编排与路由: 02-agent-patterns/03-orchestration.md
+    - 反思与自我修正: 02-agent-patterns/04-reflection.md
+    - 工具使用模式: 02-agent-patterns/05-tool-patterns.md
+    - 总结与对比: 02-agent-patterns/06-summary.md
+  - 🏢 企业实践:
+    - 概述: 03-enterprise-practice/index.md
+    - 企业文档问答系统: 03-enterprise-practice/01-doc-qa.md
+    - 代码助手: 03-enterprise-practice/02-code-assistant.md
+    - 智能客服系统: 03-enterprise-practice/03-customer-service.md
+    - 数据分析 Agent: 03-enterprise-practice/04-data-analysis.md
+    - 总结与对比: 03-enterprise-practice/05-summary.md
+  - ⚙️ 工程化:
+    - 概述: 04-engineering/index.md
+    - 可观测性与链路追踪: 04-engineering/01-observability.md
+    - 评估体系: 04-engineering/02-evaluation.md
+    - 成本优化: 04-engineering/03-cost-optimization.md
+    - 安全与权限: 04-engineering/04-security.md
+    - 部署方案: 04-engineering/05-deployment.md
+    - 总结与对比: 04-engineering/06-summary.md
+  - 🚀 进阶:
+    - 概述: 05-advanced/index.md
+    - Agent 微调: 05-advanced/01-fine-tuning.md
+    - 自定义 Agent 框架: 05-advanced/02-custom-framework.md
+    - 前沿模式与趋势: 05-advanced/03-trends.md
+    - 全书总结: 05-advanced/04-summary.md
+  - 🧪 代码实验室:
+    - 在线运行代码: code-lab/index.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourname/agent-in-action
+  generator: false
+
+extra_css:
+  - assets/code-lab.css
+
+extra_javascript:
+  - https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js
+  - https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js
+  - assets/code-lab.js
+
+copyright: Copyright &copy; 2026 Agent In Action

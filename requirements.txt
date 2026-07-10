@@ -1,0 +1,6 @@
+mkdocs>=1.6
+mkdocs-material>=9.5
+mkdocs-glightbox
+mkdocstrings
+mkdocstrings-python
+pymdown-extensions

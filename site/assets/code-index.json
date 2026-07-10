@@ -1,0 +1,98 @@
+[
+  {
+    "category": "🧠 上下文管理",
+    "prefix": "01-core-concepts/02-context-management/",
+    "files": [
+      {"name": "01-basic-concat.py", "title": "方案一：简单拼接"},
+      {"name": "02-sliding-window.py", "title": "方案二：滑动窗口"},
+      {"name": "03-summary-compression.py", "title": "方案三：摘要压缩"},
+      {"name": "04-token-budget.py", "title": "方案四：Token 预算分配"},
+      {"name": "05-hybrid-strategy.py", "title": "方案五：混合策略（企业级）"}
+    ]
+  },
+  {
+    "category": "🔧 工具调用",
+    "prefix": "01-core-concepts/03-tool-calling/",
+    "files": [
+      {"name": "01-basic-tool-call.py", "title": "工具定义与基本调用"},
+      {"name": "02-tool-registry.py", "title": "工具注册中心"},
+      {"name": "03-multi-tool-orch.py", "title": "多工具编排"},
+      {"name": "04-error-handling.py", "title": "错误处理"},
+      {"name": "05-enterprise-tool-system.py", "title": "企业级工具系统"}
+    ]
+  },
+  {
+    "category": "🧠 记忆管理",
+    "prefix": "01-core-concepts/04-memory-management/",
+    "files": [
+      {"name": "01-basic-chat-memory.py", "title": "感官记忆（对话缓存）"},
+      {"name": "02-working-memory.py", "title": "工作记忆（结构化上下文）"},
+      {"name": "03-vector-memory.py", "title": "长期记忆（向量数据库）"},
+      {"name": "04-episodic-memory.py", "title": "情节记忆（经验学习）"},
+      {"name": "05-enterprise-memory.py", "title": "记忆整合（企业级方案）"}
+    ]
+  },
+  {
+    "category": "📋 任务拆分",
+    "prefix": "01-core-concepts/05-task-decomposition/",
+    "files": [
+      {"name": "01-linear-decomp.py", "title": "线性分解"},
+      {"name": "02-tree-decomp.py", "title": "树状分解"},
+      {"name": "03-dag-decomp.py", "title": "DAG 分解"},
+      {"name": "04-dynamic-decomp.py", "title": "动态分解（LLM 驱动）"},
+      {"name": "05-enterprise-orch.py", "title": "企业级任务编排"}
+    ]
+  },
+  {
+    "category": "💬 Prompt 工程",
+    "prefix": "01-core-concepts/06-prompt-engineering/",
+    "files": [
+      {"name": "01-basic-prompt.py", "title": "基础提示词结构"},
+      {"name": "02-fewshot-cot.py", "title": "Few-Shot 与思维链"},
+      {"name": "03-structured-output.py", "title": "结构化输出控制"},
+      {"name": "04-agent-system-prompt.py", "title": "Agent 系统提示词设计"},
+      {"name": "05-prompt-management.py", "title": "企业级提示词管理"}
+    ]
+  },
+  {
+    "category": "🤖 Agent 模式",
+    "prefix": "02-agent-patterns/",
+    "files": [
+      {"name": "01-single-agent.py", "title": "单 Agent 工作流 (ReAct)"},
+      {"name": "02-multi-agent.py", "title": "多 Agent 协作"},
+      {"name": "03-orchestration.py", "title": "Agent 编排与路由"},
+      {"name": "04-reflection.py", "title": "反思与自我修正"},
+      {"name": "05-tool-patterns.py", "title": "工具使用模式"}
+    ]
+  },
+  {
+    "category": "🏢 企业实践",
+    "prefix": "03-enterprise-practice/",
+    "files": [
+      {"name": "01-doc-qa.py", "title": "文档问答系统"},
+      {"name": "02-code-assistant.py", "title": "代码助手"},
+      {"name": "03-customer-service.py", "title": "智能客服系统"},
+      {"name": "04-data-analysis.py", "title": "数据分析 Agent"}
+    ]
+  },
+  {
+    "category": "⚙️ 工程化",
+    "prefix": "04-engineering/",
+    "files": [
+      {"name": "01-observability.py", "title": "可观测性与链路追踪"},
+      {"name": "02-evaluation.py", "title": "评估体系"},
+      {"name": "03-cost-optimization.py", "title": "成本优化"},
+      {"name": "04-security.py", "title": "安全与权限"},
+      {"name": "05-deployment.py", "title": "部署方案"}
+    ]
+  },
+  {
+    "category": "🚀 进阶",
+    "prefix": "05-advanced/",
+    "files": [
+      {"name": "01-fine-tuning.py", "title": "Agent 微调"},
+      {"name": "02-custom-framework.py", "title": "自定义 Agent 框架"},
+      {"name": "03-trends.py", "title": "MCP 协议与前沿趋势"}
+    ]
+  }
+]
